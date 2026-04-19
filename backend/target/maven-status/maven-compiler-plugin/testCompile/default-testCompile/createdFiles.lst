@@ -1,0 +1,6 @@
+com/openbanking/platform/service/TenantServiceTest.class
+com/openbanking/platform/service/ConsentServiceTest.class
+com/openbanking/platform/service/OAuthClientServiceTest.class
+com/openbanking/platform/service/SettingsServiceTest.class
+com/openbanking/platform/service/AccountServiceTest.class
+com/openbanking/platform/service/PaymentServiceTest.class

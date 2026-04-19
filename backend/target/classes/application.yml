@@ -1,0 +1,59 @@
+spring:
+  application:
+    name: open-banking-platform
+  datasource:
+    url: jdbc:postgresql://localhost:5432/open_banking?currentSchema=public
+    username: postgres
+    password: "123456"
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: true
+  flyway:
+    enabled: true
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  servlet:
+    context-path: /api
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    enable:
+      all: true
+    distribution:
+      percentiles-histogram:
+        http:
+          server:
+            requests: true
+      percentiles:
+        http:
+          server:
+            requests: 0.5, 0.9, 0.95, 0.99
+      slo:
+        http:
+          server:
+            requests: 100ms, 200ms, 500ms, 1s
+
+platform:
+  auth:
+    max-failed-login-attempts: 5
+    lock-duration-minutes: 15
+    jwt:
+      issuer: open-banking-platform
+      secret: 0123456789012345678901234567891201234567890123456789012345678912
+      access-token-ttl-seconds: 900
+      refresh-token-ttl-seconds: 2592000
